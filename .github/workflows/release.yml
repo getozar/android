@@ -1,0 +1,14 @@
+# puts OZAR.apk from this repository into a release; the release names no person
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      version: {description: "1.8.0", required: true}
+permissions: {contents: write}
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release create "v$V" OZAR.apk --title "OZAR $V" --notes "Android 7+, arm64" --latest
+        env: {GH_TOKEN: "${{ github.token }}", V: "${{ inputs.version }}"}
