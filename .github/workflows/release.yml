@@ -3,12 +3,13 @@ name: release
 on:
   workflow_dispatch:
     inputs:
-      version: {description: "2.0.0", required: true}
+      version: {description: "2.1.1", required: true}
+      new: {description: "what is new for the people who use it", required: true}
 permissions: {contents: write}
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: gh release create "v$V" OZAR.apk OZAR-kod.zip --title "Ozar $V" --notes "Android 7+, arm64. Açyk kod (GPL-3.0) OZAR-kod.zip faýlynda." --latest
-        env: {GH_TOKEN: "${{ github.token }}", V: "${{ inputs.version }}"}
+      - run: gh release create "v$V" OZAR.apk OZAR-kod.zip --title "Ozar $V" --notes "$NEW Android 7+, arm64. Açyk kod (GPL-3.0) OZAR-kod.zip faýlynda." --latest
+        env: {GH_TOKEN: "${{ github.token }}", V: "${{ inputs.version }}", NEW: "${{ inputs.new }}"}
